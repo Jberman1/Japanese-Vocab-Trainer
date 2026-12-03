@@ -6,6 +6,7 @@ fill-in-the-blank practice keep bringing back the words *you* find hardest, incl
 words from phrases you add yourself.
 
 > Work in progress: see the [roadmap](#roadmap).
+> **Note:** the web app is currently single-user. Everyone who opens the same running copy shares one set of progress and personal phrases. Separate accounts are on the roadmap.
 
 | Dictionary search | Fill in the blank | Phrases (phone) |
 |---|---|---|
@@ -36,7 +37,7 @@ python3 app.py        # web app → http://localhost:5000
 python3 main.py       # terminal version
 ```
 
-On Replit, press **Run** to start the web app. For the terminal version, open the Shell tab and run `python3 main.py`.
+On Replit, press **Run** to start the web app. For the terminal version, open the Shell tab and run `python3 main.py`.On Replit, set the run command to `python3 app.py` to start the web app, or run `python3 main.py` in the Shell for the terminal version.
 
 ## How it works
 
