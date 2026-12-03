@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Personal save files (created when you use the app)
+stats.json
+memory_scores.json
+review_list.json
+settings.json
+my_phrases.json
+save.json
+*_study_progress.json
+quiz_*.json
+review_N*.json
