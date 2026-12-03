@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Fill in the blank{% endblock %}
+{% block content %}
+<h1>Fill in the blank</h1>
+<div class="card {{ 'good' if result == 'correct' else ('close' if result == 'close' else 'bad') }}">
+  <h2>
+    {% if result == 'correct' %}✅ Correct!
+    {% elif result == 'close' %}🟡 Close! Right word, wrong form
+    {% elif result == 'skip' %}Skipped
+    {% else %}❌ Not quite{% endif %}
+  </h2>
+  <p class="jp">{{ phrase_html(tokens) if tokens else question.japanese }}</p>
+  {% if question.english %}<p class="muted">"{{ question.english }}"</p>{% endif %}
+  <p>
+    {{ 'The form here is' if result == 'close' else 'Answer:' }}
+    <b class="jp">{{ jp(question.answer_surface, question.answer_reading) }}</b>
+    {% if question.conjugated %}
+      <span class="muted"> · dictionary form:</span> <b>{{ jp(question.answer_base, question.answer_base_reading) }}</b>
+    {% endif %}
+  </p>
+  <p class="muted">{{ question.answer_meaning }}</p>
+</div>
+
+<div class="card">
+  <b>Word by word</b>
+  <ul class="breakdown">
+    {% for t in tokens if t.kind != 'punct' %}
+      <li>
+        {% if t.kind == 'word' %}
+          {% if t.surface != t.base %}{{ jp(t.surface, t.surface_reading) }} → {% endif %}<b>{{ jp(t.base, t.reading) }}</b>
+          {% if t.level %}<span class="tag lvl">{{ t.level }}</span>{% endif %}
+          <span class="muted"> {{ t.meaning }}</span>
+        {% elif t.kind == 'grammar' %}
+          <b>{{ t.surface }}</b> <span class="tag">grammar</span> <span class="muted">{{ t.meaning }}</span>
+        {% else %}
+          <b>{{ t.surface }}</b>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</div>
+<a class="btn primary" href="{{ url_for('practice', category=category or None, mine='1' if mine_only else None) }}" autofocus>Next phrase →</a>
+{% endblock %}

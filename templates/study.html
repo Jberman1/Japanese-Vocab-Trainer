@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Flashcards{% endblock %}
+{% block content %}
+<h1>Flashcards</h1>
+<div class="pills">
+  {% for lvl in levels %}<a href="{{ url_for('study', level=lvl) }}" class="{{ 'on' if lvl == level }}">{{ lvl }}</a>{% endfor %}
+</div>
+
+<div class="card">
+  <p class="muted">Memory score: {{ score }}/10 · weaker words show up more often</p>
+  <div class="big">{{ jp(word.original, word.furigana) }}</div>
+  <details>
+    <summary class="btn">Show meaning</summary>
+    <p class="jp" style="text-align:center">{{ short_english(word.english, 5) }}</p>
+    <form method="post" action="{{ url_for('study_rate') }}" class="row" style="justify-content:center">
+      <input type="hidden" name="level" value="{{ level }}">
+      <input type="hidden" name="key" value="{{ word.original or word.furigana }}">
+      <button name="rating" value="1">😣 Don't know</button>
+      <button name="rating" value="2">🤔 Kinda</button>
+      <button name="rating" value="3" class="primary">😊 Know it</button>
+    </form>
+  </details>
+</div>
+{% endblock %}

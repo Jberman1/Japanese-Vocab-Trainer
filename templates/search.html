@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Dictionary{% endblock %}
+{% block content %}
+<h1>Dictionary</h1>
+<p class="sub">English, Japanese, or romaji (try <a href="?q=taberu">taberu</a>, <a href="?q=食べました">食べました</a> or <a href="?q=学校">学校</a>).</p>
+
+<form class="card row" method="get">
+  <input type="text" name="q" value="{{ query }}" placeholder="eat / 食べる / taberu" autofocus>
+  <select name="level">
+    <option value="">All levels</option>
+    {% for lvl in levels %}<option value="{{ lvl }}" {{ 'selected' if lvl == level }}>{{ lvl }}</option>{% endfor %}
+  </select>
+  <button class="primary">Search</button>
+</form>
+
+{% if query %}
+  {% if note %}<p>💡 {{ note }}</p>{% endif %}
+  {% if results %}
+    <div class="card">
+      <p class="muted">{{ total }} result{{ '' if total == 1 else 's' }}{% if total > results|length %} (showing the first {{ results|length }}){% endif %}</p>
+      {% for it in results %}
+        <div class="result">
+          <span class="jp">{{ jp(it.entry.original, it.entry.furigana) }}</span>
+          {% if it.level %}<span class="tag lvl">{{ it.level }}</span>{% endif %}
+          {% if it.pos | short_pos %}<span class="tag">{{ it.pos | short_pos }}</span>{% endif %}
+          <div>{{ it.entry.english | short_english }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  {% elif not related %}
+    <p>No matches found.</p>
+  {% endif %}
+
+  {% for kanji, items in related %}
+    <div class="card">
+      <b>Words using {{ kanji }}</b>
+      {% for it in items %}
+        <div class="result">
+          <span class="jp">{{ jp(it.entry.original, it.entry.furigana) }}</span>
+          {% if it.level %}<span class="tag lvl">{{ it.level }}</span>{% endif %}
+          <span class="muted"> {{ it.entry.english | short_english(2) }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+{% endif %}
+{% endblock %}

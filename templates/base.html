@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Japanese Study{% endblock %} · 日本語</title>
+  <style>
+    :root {
+      --paper: #f7f4ee;
+      --card: #ffffff;
+      --ink: #1f1d1a;
+      --muted: #6f6a62;
+      --line: #e4ded3;
+      --red: #c0392b;
+      --red-soft: #f6e3e0;
+      --green: #2e7d4f;
+      --green-soft: #e2f1e8;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: var(--red); }
+    header {
+      background: var(--card); border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 10;
+    }
+    .bar { max-width: 860px; margin: 0 auto; padding: 10px 18px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .logo { font-weight: 700; text-decoration: none; color: var(--ink); font-size: 1.1rem; }
+    .logo span { color: var(--red); }
+    nav { display: flex; gap: 4px; flex-wrap: wrap; flex: 1; }
+    nav a { text-decoration: none; color: var(--muted); padding: 6px 10px; border-radius: 8px; font-size: .95rem; }
+    nav a:hover, nav a.on { background: var(--red-soft); color: var(--red); }
+    .toggle { font-size: .85rem; color: var(--muted); text-decoration: none; border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; }
+    main { max-width: 860px; margin: 0 auto; padding: 24px 18px 60px; }
+    h1 { font-size: 1.6rem; margin: 0 0 4px; }
+    .sub { color: var(--muted); margin: 0 0 20px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+    .tile { display: block; text-decoration: none; color: var(--ink); }
+    .tile:hover { border-color: var(--red); }
+    .tile b { display: block; font-size: 1.1rem; margin-bottom: 4px; }
+    .tile small { color: var(--muted); }
+    .stat { font-size: 1.8rem; font-weight: 700; }
+    .tag { display: inline-block; font-size: .75rem; padding: 1px 8px; border-radius: 999px; background: #efeae1; color: var(--muted); margin-left: 4px; vertical-align: middle; }
+    .tag.lvl { background: var(--red-soft); color: var(--red); font-weight: 600; }
+    .jp { font-size: 1.35rem; }
+    .big { font-size: 2.4rem; text-align: center; margin: 18px 0; }
+    ruby { ruby-align: center; }
+    .blank { color: var(--red); font-weight: 700; }
+    ruby rt { font-size: .5em; color: var(--muted); }
+    form.inline { display: inline; }
+    input[type=text], select {
+      font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff;
+    }
+    input[type=text] { width: 100%; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .row input[type=text] { flex: 1; min-width: 200px; width: auto; }
+    button, .btn {
+      font: inherit; cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink);
+      padding: 9px 16px; border-radius: 8px; text-decoration: none; display: inline-block;
+    }
+    button.primary, .btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
+    button:hover, .btn:hover { border-color: var(--red); }
+    .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .options button { padding: 14px; font-size: 1.1rem; text-align: center; }
+    @media (max-width: 520px) { .options { grid-template-columns: 1fr; } }
+    .good { background: var(--green-soft); border-color: #b9dcc6; }
+    .bad { background: var(--red-soft); border-color: #ecc3bd; }
+    .close { background: #fdf3dc; border-color: #ecd9a8; }
+    .muted { color: var(--muted); }
+    .result { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .result:last-child { border-bottom: 0; }
+    .breakdown { margin: 10px 0 0; padding: 0; list-style: none; }
+    .breakdown li { padding: 4px 0; }
+    details summary { cursor: pointer; }
+    .pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+    .pills a { text-decoration: none; border: 1px solid var(--line); background: #fff; color: var(--muted); padding: 4px 12px; border-radius: 999px; font-size: .9rem; }
+    .pills a.on { border-color: var(--red); color: var(--red); background: var(--red-soft); }
+    @media (max-width: 640px) {
+      .bar { gap: 8px 12px; }
+      nav { order: 3; width: 100%; flex: none; flex-wrap: nowrap; overflow-x: auto; }
+      nav a { white-space: nowrap; }
+      .big { font-size: 1.9rem; }
+    }
+    footer { max-width: 860px; margin: 0 auto; padding: 0 18px 30px; color: var(--muted); font-size: .8rem; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="{{ url_for('home') }}">日本語<span>.</span></a>
+    <nav>
+      {% set here = request.endpoint %}
+      <a href="{{ url_for('search') }}" class="{{ 'on' if here == 'search' }}">Dictionary</a>
+      <a href="{{ url_for('quiz') }}" class="{{ 'on' if here in ('quiz', 'quiz_answer') }}">Quiz</a>
+      <a href="{{ url_for('study') }}" class="{{ 'on' if here == 'study' }}">Flashcards</a>
+      <a href="{{ url_for('phrases') }}" class="{{ 'on' if here == 'phrases' }}">Phrases</a>
+      <a href="{{ url_for('practice') }}" class="{{ 'on' if here in ('practice', 'practice_answer') }}">Fill in the blank</a>
+    </nav>
+    <a class="toggle" href="{{ url_for('toggle_furigana', next=request.full_path) }}">Furigana: {{ 'on' if show_furigana else 'off' }}</a>
+  </div>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer>
+  Dictionary data: <a href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project">JMdict</a>
+  by the <a href="https://www.edrdg.org/">Electronic Dictionary Research and Development Group</a>, CC BY-SA 4.0.
+  JLPT levels: Jonathan Waller's <a href="https://www.tanos.co.uk/jlpt/">JLPT Resources</a>, CC BY.
+</footer>
+</body>
+</html>

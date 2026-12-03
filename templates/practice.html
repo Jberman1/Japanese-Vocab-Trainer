@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Fill in the blank{% endblock %}
+{% block content %}
+<h1>Fill in the blank</h1>
+<div class="pills">
+  <a href="{{ url_for('practice') }}" class="{{ 'on' if not category and not mine_only }}">All</a>
+  <a href="{{ url_for('practice', mine=1) }}" class="{{ 'on' if mine_only }}">Mine</a>
+  {% for c in categories %}<a href="{{ url_for('practice', category=c) }}" class="{{ 'on' if c == category }}">{{ c }}</a>{% endfor %}
+</div>
+
+{% if not question %}
+  <div class="card">No phrases to practice here yet. <a href="{{ url_for('phrases') }}">Add some of your own →</a></div>
+{% else %}
+  <div class="card">
+    <div class="big" style="font-size:2rem">{{ phrase_html(tokens, question.target_index) }}</div>
+    {% if question.english %}<p class="muted" style="text-align:center">"{{ question.english }}"</p>{% endif %}
+    <p>Which word goes in the blank?{% if not question.options_in_form %} <span class="muted">(shown in dictionary form)</span>{% endif %}</p>
+    <form method="post" action="{{ url_for('practice_answer') }}">
+      <input type="hidden" name="question" value="{{ question_json }}">
+      <input type="hidden" name="category" value="{{ category }}">
+      <input type="hidden" name="mine" value="{{ '1' if mine_only }}">
+      <div class="options">
+        {% for opt in question.options %}
+          <button name="answer" value="{{ loop.index }}">{{ jp(opt.surface, opt.reading) }}</button>
+        {% endfor %}
+      </div>
+      <p class="muted" style="margin-top:14px">…or type it (kana or romaji):</p>
+      <div class="row">
+        <input type="text" name="typed" placeholder="たべる / taberu">
+        <button name="answer" value="__typed__">Check</button>
+        <button name="skip" value="1">Skip</button>
+      </div>
+    </form>
+  </div>
+{% endif %}
+{% endblock %}

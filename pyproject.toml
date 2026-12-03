@@ -1,0 +1,8 @@
+[project]
+name = "japanese-study"
+version = "0.2.0"
+description = "A Japanese vocabulary and phrase trainer that adapts to the words you find hardest."
+requires-python = ">=3.11"
+dependencies = [
+    "flask>=3.0",
+]

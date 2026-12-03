@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h1>Japanese, built around you</h1>
+<p class="sub">Every answer updates a score for that word, so the quiz, flashcards and fill-in-the-blanks keep bringing back the words you find hardest.</p>
+
+<div class="grid">
+  <a class="card tile" href="{{ url_for('search') }}"><b>🔎 Dictionary</b><small>Search in English, Japanese or romaji. Understands conjugations like 食べました.</small></a>
+  <a class="card tile" href="{{ url_for('quiz') }}"><b>✅ Quiz</b><small>Multiple choice by JLPT level, weighted toward your weak words.</small></a>
+  <a class="card tile" href="{{ url_for('study') }}"><b>🃏 Flashcards</b><small>Flip, rate yourself, and the hard ones come back sooner.</small></a>
+  <a class="card tile" href="{{ url_for('phrases') }}"><b>💬 Phrases</b><small>Everyday phrases plus your own, broken down word by word.</small></a>
+  <a class="card tile" href="{{ url_for('practice') }}"><b>✏️ Fill in the blank</b><small>Blanks the word in each phrase you know least.</small></a>
+</div>
+
+<h2>Your progress</h2>
+<div class="grid">
+  <div class="card"><div class="stat">{{ stats.total_correct }}</div><small class="muted">quiz answers correct</small></div>
+  <div class="card"><div class="stat">{{ studied }}</div><small class="muted">words with a memory score</small></div>
+  <div class="card"><div class="stat">{{ weak }}</div><small class="muted">weak words (score 3 or less)</small></div>
+  <div class="card"><div class="stat">{{ my_phrases }}</div><small class="muted">phrases you've added</small></div>
+</div>
+{% endblock %}

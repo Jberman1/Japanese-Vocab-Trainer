@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Quiz{% endblock %}
+{% block content %}
+<h1>Quiz</h1>
+<div class="pills">
+  {% for lvl in levels %}<a href="{{ url_for('quiz', level=lvl, dir=direction) }}" class="{{ 'on' if lvl == level }}">{{ lvl }}</a>{% endfor %}
+  <a href="{{ url_for('quiz', level=level, dir='en_to_jp' if direction == 'jp_to_en' else 'jp_to_en', seed=seed) }}">
+    ⇄ {{ 'Japanese → English' if direction == 'jp_to_en' else 'English → Japanese' }}
+  </a>
+</div>
+
+<div class="card">
+  <p class="muted">Your memory score for this word: {{ score }}/10</p>
+  <div class="big">
+    {% if direction == 'jp_to_en' %}{{ jp(word.original, word.furigana) }}{% else %}{{ first_meaning(word.english) }}{% endif %}
+  </div>
+  <form method="post" action="{{ url_for('quiz_answer') }}" class="options">
+    <input type="hidden" name="level" value="{{ level }}">
+    <input type="hidden" name="direction" value="{{ direction }}">
+    <input type="hidden" name="word" value="{{ word | tojson | forceescape }}">
+    {% for opt in options %}
+      <button name="chosen" value="{{ opt.original }}">
+        {% if direction == 'jp_to_en' %}{{ first_meaning(opt.english) }}{% else %}{{ jp(opt.original, opt.furigana) }}{% endif %}
+      </button>
+    {% endfor %}
+  </form>
+</div>
+{% endblock %}

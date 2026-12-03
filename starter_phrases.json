@@ -1,0 +1,47 @@
+[
+  {"japanese": "ありがとうございます。", "english": "Thank you very much.", "category": "Basics"},
+  {"japanese": "すみません、ちょっといいですか。", "english": "Excuse me, do you have a moment?", "category": "Basics"},
+  {"japanese": "よろしくお願いします。", "english": "Nice to meet you. / I look forward to working with you.", "category": "Basics"},
+  {"japanese": "もう一度言ってください。", "english": "Please say that again.", "category": "Basics"},
+  {"japanese": "ゆっくり話してください。", "english": "Please speak slowly.", "category": "Basics"},
+  {"japanese": "日本語を勉強しています。", "english": "I'm studying Japanese.", "category": "Basics"},
+  {"japanese": "英語を話せますか。", "english": "Can you speak English?", "category": "Basics"},
+  {"japanese": "分かりました。", "english": "Understood. / Got it.", "category": "Basics"},
+  {"japanese": "分かりません。", "english": "I don't understand.", "category": "Basics"},
+
+  {"japanese": "これはいくらですか。", "english": "How much is this?", "category": "Shopping"},
+  {"japanese": "これをください。", "english": "I'll take this, please.", "category": "Shopping"},
+  {"japanese": "袋は要りません。", "english": "I don't need a bag.", "category": "Shopping"},
+  {"japanese": "カードで払えますか。", "english": "Can I pay by card?", "category": "Shopping"},
+  {"japanese": "レシートをください。", "english": "Could I have a receipt?", "category": "Shopping"},
+  {"japanese": "試着してもいいですか。", "english": "May I try this on?", "category": "Shopping"},
+
+  {"japanese": "二人です。", "english": "Two people. (table for two)", "category": "Restaurant"},
+  {"japanese": "メニューをください。", "english": "Could I have the menu?", "category": "Restaurant"},
+  {"japanese": "おすすめは何ですか。", "english": "What do you recommend?", "category": "Restaurant"},
+  {"japanese": "お水をください。", "english": "Water, please.", "category": "Restaurant"},
+  {"japanese": "お会計をお願いします。", "english": "The check, please.", "category": "Restaurant"},
+  {"japanese": "いただきます。", "english": "(Said before eating) Let's eat. / Thank you for the food.", "category": "Restaurant"},
+  {"japanese": "ごちそうさまでした。", "english": "(Said after eating) Thank you for the meal.", "category": "Restaurant"},
+  {"japanese": "辛い料理は苦手です。", "english": "I'm not good with spicy food.", "category": "Restaurant"},
+
+  {"japanese": "駅はどこですか。", "english": "Where is the station?", "category": "Getting around"},
+  {"japanese": "トイレはどこですか。", "english": "Where is the restroom?", "category": "Getting around"},
+  {"japanese": "この電車は東京に行きますか。", "english": "Does this train go to Tokyo?", "category": "Getting around"},
+  {"japanese": "次の駅で降ります。", "english": "I'm getting off at the next station.", "category": "Getting around"},
+  {"japanese": "ここから遠いですか。", "english": "Is it far from here?", "category": "Getting around"},
+  {"japanese": "道に迷いました。", "english": "I'm lost.", "category": "Getting around"},
+  {"japanese": "あの角を右に曲がってください。", "english": "Please turn right at that corner.", "category": "Getting around"},
+
+  {"japanese": "今日は暑いですね。", "english": "It's hot today, isn't it?", "category": "Small talk"},
+  {"japanese": "週末は何をしましたか。", "english": "What did you do on the weekend?", "category": "Small talk"},
+  {"japanese": "出身はどこですか。", "english": "Where are you from?", "category": "Small talk"},
+  {"japanese": "趣味は何ですか。", "english": "What are your hobbies?", "category": "Small talk"},
+  {"japanese": "また今度行きましょう。", "english": "Let's go again next time.", "category": "Small talk"},
+
+  {"japanese": "ちょっと待ってください。", "english": "Please wait a moment.", "category": "Work & help"},
+  {"japanese": "手伝ってもらえますか。", "english": "Could you help me?", "category": "Work & help"},
+  {"japanese": "遅れてすみません。", "english": "Sorry I'm late.", "category": "Work & help"},
+  {"japanese": "お疲れ様です。", "english": "Thanks for your hard work. (common greeting at work)", "category": "Work & help"},
+  {"japanese": "明日は休みです。", "english": "I'm off tomorrow.", "category": "Work & help"}
+]

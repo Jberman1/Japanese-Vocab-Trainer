@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Quiz{% endblock %}
+{% block content %}
+<h1>Quiz</h1>
+<div class="card {{ 'good' if correct else 'bad' }}">
+  <h2>{{ '✅ Correct!' if correct else '❌ Not quite' }}</h2>
+  <p class="jp">{{ jp(word.original, word.furigana) }} – {{ word.english | short_english }}</p>
+  <p class="muted">Memory score is now {{ new_score }}/10.{% if not correct %} Added to your review list.{% endif %}</p>
+</div>
+<a class="btn primary" href="{{ url_for('quiz', level=level, dir=direction) }}" autofocus>Next question →</a>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Phrases{% endblock %}
+{% block content %}
+<h1>Phrases</h1>
+<p class="sub">Everyday phrases, plus your own. Open one to see it word by word.</p>
+
+<form class="card" method="post" action="{{ url_for('phrase_add') }}">
+  <b>Add your own phrase</b>
+  <p class="muted" style="margin:4px 0 10px">Paste Japanese (copied from a photo with Live Text or Google Lens works too) or type romaji.</p>
+  {% if request.args.get('error') %}<p class="bad card">That didn't look like Japanese or romaji.</p>{% endif %}
+  <div class="row" style="margin-bottom:8px">
+    <input type="text" name="japanese" placeholder="電車が遅れています。" required>
+  </div>
+  <div class="row">
+    <input type="text" name="english" placeholder="English meaning (optional)">
+    <input type="text" name="category" placeholder="Category (optional)" style="max-width:200px">
+    <button class="primary">Add</button>
+  </div>
+</form>
+
+<div class="pills">
+  <a href="{{ url_for('phrases') }}" class="{{ 'on' if not category }}">All</a>
+  {% for c in categories %}<a href="{{ url_for('phrases', category=c) }}" class="{{ 'on' if c == category }}">{{ c }}</a>{% endfor %}
+</div>
+
+{% for p in phrases %}
+  <details class="card" id="{{ p.id }}" {{ 'open' if request.args.get('added') == p.id }}>
+    <summary>
+      <span class="jp">{{ phrase_html(book.tokens(p)) }}</span>
+      {% if p.mine %}<span class="tag lvl">mine</span>{% endif %}
+      <div class="muted">{{ p.english }}</div>
+    </summary>
+    <ul class="breakdown">
+      {% for t in book.tokens(p) if t.kind != 'punct' %}
+        <li>
+          {% if t.kind == 'word' %}
+            {% if t.surface != t.base %}{{ jp(t.surface, t.surface_reading) }} → {% endif %}<b>{{ jp(t.base, t.reading) }}</b>
+            {% if t.level %}<span class="tag lvl">{{ t.level }}</span>{% endif %}
+            {% if t.pos %}<span class="tag">{{ t.pos }}</span>{% endif %}
+            <span class="muted"> {{ t.meaning }}</span>
+          {% elif t.kind == 'grammar' %}
+            <b>{{ t.surface }}</b> <span class="tag">grammar</span> <span class="muted">{{ t.meaning }}</span>
+          {% else %}
+            <b>{{ t.surface }}</b> <span class="muted">(not in the dictionary)</span>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+    <div class="row" style="margin-top:10px">
+      <a class="btn" href="{{ url_for('search', q=p.japanese) }}">Look up</a>
+      {% if p.mine %}
+        <form class="inline" method="post" action="{{ url_for('phrase_delete', phrase_id=p.id) }}"
+              onsubmit="return confirm('Delete this phrase?')">
+          <button>Delete</button>
+        </form>
+      {% endif %}
+    </div>
+  </details>
+{% endfor %}
+{% endblock %}
